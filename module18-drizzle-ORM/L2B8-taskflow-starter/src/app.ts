@@ -6,7 +6,7 @@ export const app = express();
 
 const corsOption = {
 	origin: ["http://localhost:3000"],
-	optionSucessSatus: 200,
+	optionSuccessSatus: 200,
 };
 
 app.use(cors(corsOption));
