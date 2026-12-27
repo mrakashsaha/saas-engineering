@@ -8,3 +8,9 @@ export const usersTable = pgTable("users", {
 	phone: varchar({ length: 20 }).unique(),
 	createdAt: timestamp("created_at", { withTimezone: true }).defaultNow(),
 });
+
+// make type for insert
+export type User = typeof usersTable.$inferSelect;
+
+// make type of insert
+export type NewUser = typeof usersTable.$inferInsert;
