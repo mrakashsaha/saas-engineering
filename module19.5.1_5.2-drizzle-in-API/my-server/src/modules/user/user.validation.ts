@@ -16,4 +16,11 @@ export const createUserSchema = z.object({
 	phone: z.e164().max(18),
 });
 
+export const updateUserSchema = createUserSchema
+	.exactPartial()
+	.refine((data) => Object.keys(data).length > 0, {
+		error: "Send atleast a field to update",
+	});
+
 export type CreaterUserInputType = z.infer<typeof createUserSchema>;
+export type UpdateUserInputType = z.infer<typeof updateUserSchema>;
