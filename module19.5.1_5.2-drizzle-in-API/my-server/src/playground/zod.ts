@@ -1,4 +1,3 @@
-import { resolveMySqlTypeAlias } from "drizzle-orm/mysql-core";
 import { z } from "zod";
 import { createUserSchema } from "../modules/user/user.validation";
 

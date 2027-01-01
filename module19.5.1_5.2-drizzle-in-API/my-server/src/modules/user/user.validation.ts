@@ -13,6 +13,7 @@ export const createUserSchema = z.object({
 		.email({ error: "Invalid email" })
 		.max(255, { error: "Maximum email character is 255" })
 		.toLowerCase(),
+	phone: z.e164().max(18),
 });
 
 export type CreaterUserInputType = z.infer<typeof createUserSchema>;
