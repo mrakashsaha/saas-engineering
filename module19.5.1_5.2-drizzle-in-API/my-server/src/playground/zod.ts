@@ -1,3 +1,4 @@
+import { resolveMySqlTypeAlias } from "drizzle-orm/mysql-core";
 import { z } from "zod";
 import { createUserSchema } from "../modules/user/user.validation";
 
@@ -12,11 +13,13 @@ console.log(badResult.error?.issues[0]?.message);
 
 console.log("Still running");
 
-const newUser = createUserSchema.safeParse({
+const result = createUserSchema.safeParse({
 	name: "Akash Kumar Saha",
-	age: 2,
-	email: "AKASH@GMAIL.COM",
+	age: -2,
+	email: "AKASHGMAIL.COM",
 	address: "North Badda",
 });
 
-console.log(newUser, newUser.error?.issues);
+if (!result.success) {
+	console.log(z.flattenError(result.error));
+}
